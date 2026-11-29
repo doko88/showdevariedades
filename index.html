@@ -1,0 +1,296 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Flame, Zap, Waves, Hand, ShieldCheck, Star } from "lucide-react";
+
+import heroAsset from "@/assets/hero-apresentadora-massageador.webp.asset.json";
+import holdAsset from "@/assets/apresentadora-segurando-massageador.webp.asset.json";
+import studioAsset from "@/assets/massageador-cervical-estudio.webp.asset.json";
+import logoAsset from "@/assets/logo-show-de-variedades.png.asset.json";
+import videoAsset from "@/assets/videos/apresentacao-massageador-cervical.mp4.asset.json";
+import { BuyButton } from "@/components/landing/BuyButton";
+import { Sparkle } from "@/components/landing/Sparkle";
+import { openCookieSettings } from "@/components/ConsentBanner";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { CHECKED_ON, product } from "@/lib/product";
+
+const TITLE = "Almofada Massageadora Cervical 3 em 1 | Show de Variedades FX";
+const DESC =
+  "Almofada massageadora cervical Lecom 3 em 1 com EMS/TENS, aquecimento e vibração. Veja como funciona e confira no Mercado Livre.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
+    ],
+  }),
+  component: Index,
+});
+
+const benefits = [
+  { icon: Zap, title: "Estímulo EMS/TENS", text: "Pulsos elétricos leves na região do pescoço, sentidos como um formigamento suave." },
+  { icon: Flame, title: "Aquecimento", text: "Função de calor para deixar o momento de relaxamento mais confortável e acolhedor." },
+  { icon: Waves, title: "Vibração", text: "Vibração integrada que complementa a massagem nas pausas do dia a dia." },
+  { icon: Hand, title: "Formato de almofada", text: "Você deita e apoia o pescoço — sem segurar nada, sem esforço." },
+];
+
+const features: [string, string][] = [
+  ["Produto", "Almofada massageadora cervical"],
+  ["Marca", product.brand],
+  ["Funções", "EMS/TENS, aquecimento e vibração (3 em 1)"],
+  ["Região de uso", "Pescoço / cervical"],
+  ["Comandos", "Painel lateral com visor digital"],
+  ["Vendido por", `${product.seller}, no Mercado Livre`],
+];
+
+const steps = [
+  { n: "1", title: "Posicione", text: "Deite-se e apoie o pescoço na curva da almofada." },
+  { n: "2", title: "Escolha a função", text: "Ligue e selecione EMS/TENS, aquecimento ou vibração no painel." },
+  { n: "3", title: "Comece suave", text: "Inicie sempre pelo nível mais baixo e aumente só se estiver confortável." },
+  { n: "4", title: "Relaxe", text: "Aproveite a pausa e respeite o tempo de uso indicado no manual." },
+];
+
+const faqs = [
+  {
+    q: "Onde eu compro?",
+    a: "A compra é feita direto no Mercado Livre, com toda a segurança da plataforma. É só tocar no botão “Comprar agora no Mercado Livre”.",
+  },
+  {
+    q: "O que é EMS/TENS?",
+    a: "São tecnologias de eletroestimulação que enviam pulsos elétricos leves pela pele. Normalmente a sensação é de formigamento ou de pequenos pulsos. Comece sempre no nível mais baixo.",
+  },
+  {
+    q: "Qual é o preço e o frete?",
+    a: "Preço, cupons, frete e prazo mudam com frequência. Confira os valores atualizados diretamente no anúncio do Mercado Livre antes de comprar.",
+  },
+  {
+    q: "Quantos níveis de intensidade, bateria e garantia ele tem?",
+    a: "Essas especificações técnicas e a garantia estão descritas no anúncio do vendedor. Consulte a ficha técnica no Mercado Livre para os dados exatos.",
+  },
+  {
+    q: "Ele substitui tratamento médico?",
+    a: "Não. É um produto de bem-estar e relaxamento, que não diagnostica, trata nem cura doenças. Em caso de dor persistente, procure um profissional de saúde.",
+  },
+  {
+    q: "Quem deve evitar o uso?",
+    a: "Leia o manual antes de usar. Em geral, eletroestimuladores não são indicados para pessoas com marca-passo ou implantes eletrônicos, gestantes, pessoas com epilepsia ou com feridas e lesões de pele na região. Na dúvida, consulte um médico.",
+  },
+];
+
+function Index() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-secondary focus:px-4 focus:py-2">
+        Pular para o conteúdo
+      </a>
+
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b-2 border-ink bg-primary">
+        <nav aria-label="Principal" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
+          <a href="#topo" className="flex items-center gap-3">
+            <img src={logoAsset.url} alt="Show de Variedades FX" width={48} height={48} className="h-12 w-12" />
+            <span className="hidden font-display text-lg font-black uppercase text-primary-foreground sm:inline">
+              Show de Variedades <span className="rounded bg-secondary px-1.5 text-secondary-foreground">FX</span>
+            </span>
+          </a>
+          <ul className="hidden items-center gap-6 font-semibold text-primary-foreground md:flex">
+            <li><a href="#beneficios" className="hover:text-secondary">Benefícios</a></li>
+            <li><a href="#video" className="hover:text-secondary">Vídeo</a></li>
+            <li><a href="#como-funciona" className="hover:text-secondary">Como funciona</a></li>
+            <li><a href="#duvidas" className="hover:text-secondary">Dúvidas</a></li>
+          </ul>
+          <BuyButton placement="header" label="Comprar" className="!min-h-10 !h-10 !py-0 !px-5 !text-sm" />
+        </nav>
+      </header>
+
+      <main id="conteudo">
+        {/* Hero */}
+        <section id="topo" className="relative overflow-hidden bg-show text-primary-foreground">
+          <Sparkle className="absolute left-[8%] top-10 h-6 w-6" />
+          <Sparkle className="absolute left-[45%] top-24 h-4 w-4" delay=".8s" />
+          <Sparkle className="absolute right-[6%] bottom-16 h-8 w-8" delay="1.4s" />
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-10 md:grid-cols-2 md:pb-20 md:pt-16">
+            <div className="relative z-10 min-w-0">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-secondary px-4 py-1 text-sm font-bold text-secondary-foreground">
+                <Star className="h-4 w-4 fill-current" /> Achado Show de Variedades
+              </p>
+              <h1 className="text-outline font-display text-[2rem] font-black uppercase leading-[0.95] sm:text-5xl md:text-6xl">
+                Relaxe o pescoço <span className="text-secondary">sem sair de casa</span>
+              </h1>
+              <p className="mt-5 max-w-lg text-lg font-medium md:text-xl">
+                {product.name}: estímulo <strong>EMS/TENS</strong>, <strong>aquecimento</strong> e{" "}
+                <strong>vibração</strong> em uma almofada que você só precisa deitar e apoiar.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <BuyButton placement="hero" className="w-full sm:w-auto" />
+              </div>
+              <p className="mt-4 flex items-center gap-2 text-sm font-semibold">
+                <Star className="h-4 w-4 fill-secondary text-secondary" />
+                Avaliação {product.rating} de 5 no Mercado Livre · {product.soldLabel} (consultado em {CHECKED_ON})
+              </p>
+            </div>
+            <div className="relative min-w-0">
+              <img
+                src={heroAsset.url}
+                alt="Apresentadora da Show de Variedades mostrando a almofada massageadora cervical azul"
+                width={1536}
+                height={1024}
+                fetchPriority="high"
+                className="w-full rounded-3xl border-2 border-ink shadow-soft"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Benefits */}
+        <section id="beneficios" className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <h2 className="text-center font-display text-3xl font-black uppercase md:text-5xl">
+            3 funções em <span className="rounded-xl bg-secondary px-3">1 almofada</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
+            Tudo o que aparece no anúncio, explicado sem enrolação.
+          </p>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, text }) => (
+              <article key={title} className="rounded-3xl border-2 border-ink bg-card p-6 shadow-pop">
+                <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
+                  <Icon className="h-7 w-7" aria-hidden="true" />
+                </div>
+                <h3 className="text-xl font-black">{title}</h3>
+                <p className="mt-2 text-muted-foreground">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Video */}
+        <section id="video" className="bg-ink-gradient py-16 text-ink-foreground md:py-24">
+          <div className="mx-auto max-w-5xl px-4">
+            <h2 className="text-center font-display text-3xl font-black uppercase md:text-5xl">
+              Veja a <span className="text-secondary">apresentação</span>
+            </h2>
+            <div className="relative mt-10 overflow-hidden rounded-3xl border-2 border-secondary">
+              <video
+                src={videoAsset.url}
+                poster={heroAsset.url}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full bg-ink object-cover"
+                aria-label="Vídeo de apresentação da Almofada Massageadora Cervical Lecom 3 em 1"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="caracteristicas" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+          <img
+            src={studioAsset.url}
+            alt="Almofada massageadora cervical azul com placas metálicas e painel laranja com visor digital"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            className="w-full rounded-3xl border-2 border-ink"
+          />
+          <div>
+            <h2 className="font-display text-3xl font-black uppercase md:text-4xl">Características</h2>
+            <dl className="mt-6 divide-y-2 divide-border overflow-hidden rounded-2xl border-2 border-ink bg-card">
+              {features.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[8rem_1fr] gap-3 px-5 py-4">
+                  <dt className="font-bold">{k}</dt>
+                  <dd className="text-muted-foreground">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Níveis de intensidade, bateria, itens inclusos e garantia: consulte a ficha técnica completa no anúncio do Mercado Livre.
+            </p>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="como-funciona" className="bg-secondary py-16 md:py-24">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="text-center font-display text-3xl font-black uppercase md:text-5xl">Como funciona</h2>
+            <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((s) => (
+                <li key={s.n} className="rounded-3xl border-2 border-ink bg-card p-6 shadow-pop">
+                  <span className="font-display text-5xl font-black text-primary">{s.n}</span>
+                  <h3 className="mt-2 text-xl font-black">{s.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="duvidas" className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-[1fr_1.3fr] md:py-24">
+          <div>
+            <h2 className="font-display text-3xl font-black uppercase md:text-5xl">Dúvidas frequentes</h2>
+            <img src={holdAsset.url} alt="Apresentadora segurando a almofada massageadora" width={1024} height={1024} loading="lazy" className="mt-8 hidden w-full rounded-3xl border-2 border-ink md:block" />
+          </div>
+          <Accordion type="single" collapsible className="rounded-3xl border-2 border-ink bg-card px-6">
+            {faqs.map((f, i) => (
+              <AccordionItem key={f.q} value={`f${i}`}>
+                <AccordionTrigger className="text-left text-base font-bold">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground">{f.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </section>
+
+        {/* Final CTA */}
+        <section className="relative overflow-hidden bg-show py-16 text-center text-primary-foreground md:py-24">
+          <Sparkle className="absolute left-[10%] top-10 h-8 w-8" />
+          <Sparkle className="absolute right-[12%] top-16 h-5 w-5" delay="1s" />
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 className="text-outline font-display text-3xl font-black uppercase md:text-5xl">
+              Seu momento de pausa <span className="text-secondary">começa aqui</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg">Confira preço, frete e prazo atualizados direto no Mercado Livre.</p>
+            <div className="mt-8 flex justify-center">
+              <BuyButton placement="final" className="w-full sm:w-auto" />
+            </div>
+            <p className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Pagamento e entrega processados pelo Mercado Livre
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-ink pb-28 pt-10 text-sm text-ink-foreground/80 md:pb-10">
+        <div className="mx-auto max-w-6xl space-y-3 px-4">
+          <p className="flex items-center gap-3 font-display font-black uppercase text-ink-foreground">
+            <img src={logoAsset.url} alt="" width={36} height={36} className="h-9 w-9" /> Show de Variedades FX
+          </p>
+          <p>
+            <strong>Aviso de afiliado:</strong> esta página contém links de afiliado do Mercado Livre. Se você comprar por eles, podemos receber uma comissão, sem custo extra para você. A venda, o pagamento, a entrega e a garantia são de responsabilidade do vendedor e do Mercado Livre.
+          </p>
+          <p>
+            Produto de bem-estar: não substitui orientação médica. Imagens ilustrativas criadas com inteligência artificial; a apresentadora é uma personagem virtual. Confira fotos reais e especificações no anúncio.
+          </p>
+          <p id="privacidade">
+            <strong>Privacidade:</strong> esta página não coleta dados pessoais em formulários. Usamos análise de visitas e cliques (Lovable) e o Meta Pixel (Meta) para medir visualizações de página e otimizar anúncios, com dados técnicos de navegação compartilhados com essas plataformas quando permitido. Você pode alterar ou revogar sua escolha a qualquer momento em{" "}
+            <button type="button" onClick={openCookieSettings} className="font-semibold text-ink-foreground underline">
+              Configurações de cookies
+            </button>
+            .
+          </p>
+          <p>© {new Date().getFullYear()} Show de Variedades FX</p>
+        </div>
+      </footer>
+
+      {/* Mobile sticky CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-primary p-3 md:hidden">
+        <BuyButton placement="sticky-mobile" className="w-full !min-h-12 !h-12 !py-0 !text-sm" />
+      </div>
+    </div>
+  );
+}
